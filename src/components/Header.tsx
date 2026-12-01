@@ -31,7 +31,7 @@ export function Header({
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link
           href={`/${locale}`}
-          className="flex items-center gap-2 font-display text-base font-bold whitespace-nowrap text-navy sm:text-lg"
+          className="flex min-w-0 items-center gap-2 font-display text-base font-bold whitespace-nowrap text-navy sm:text-lg"
         >
           {logo ? (
             <>
@@ -53,6 +53,7 @@ export function Header({
           ) : (
             <>
               <svg
+                className="shrink-0"
                 width="28"
                 height="20"
                 viewBox="0 0 34 24"
@@ -63,7 +64,7 @@ export function Header({
                 <rect x="10" y="7" width="12" height="6" rx="1" />
                 <rect x="14" y="2" width="4" height="5" />
               </svg>
-              {siteName}
+              <span className="truncate">{siteName}</span>
             </>
           )}
         </Link>
@@ -74,7 +75,7 @@ export function Header({
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitch locale={locale} label={t.language.switchTo} />
           <ThemeToggle labels={t.theme} />
           <MobileMenu links={links} labels={{ open: t.nav.menu, close: t.nav.close }} />

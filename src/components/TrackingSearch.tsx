@@ -62,7 +62,7 @@ export function TrackingSearch({
             spellCheck={false}
             aria-invalid={Boolean(error)}
             aria-describedby="tracking-hint"
-            className="min-w-0 flex-1 rounded-xl border-[1.5px] border-line bg-bg py-3.5 pr-14 pl-4 font-mono text-lg tracking-wide uppercase placeholder:normal-case placeholder:tracking-normal placeholder:text-muted focus:border-navy focus:outline-none"
+            className="w-0 min-w-0 flex-1 rounded-xl border-[1.5px] border-line bg-bg py-3.5 pr-14 pl-4 font-mono text-lg tracking-wide uppercase placeholder:normal-case placeholder:tracking-normal placeholder:text-muted focus:border-navy focus:outline-none"
           />
           <button
             type="button"
