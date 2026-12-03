@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import '../globals.css'
 
 import { AnnouncementBar } from '@/components/AnnouncementBar'
+import { ChristmasDecor, ChristmasLights } from '@/components/ChristmasDecor'
 import { Analytics } from '@/components/Analytics'
 import { CookieConsent } from '@/components/CookieConsent'
 import { Footer } from '@/components/Footer'
@@ -16,7 +17,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { isPreview } from '@/lib/content'
 import { getSiteContent } from '@/lib/payload'
 import { searchConsoleCode } from '@/lib/searchConsole'
-import { activeThemeColors, themeCss } from '@/lib/theme'
+import { activeFestival, activeThemeColors, themeCss } from '@/lib/theme'
 
 // /favicon.ico serves the default ship icon until a favicon is uploaded in Site settings
 const DEFAULT_ICON = '/favicon.ico'
@@ -102,6 +103,7 @@ export default async function LocaleLayout({
       : [],
   )
   const themeColors = activeThemeColors(content?.settings)
+  const decoration = activeFestival(content?.settings)?.decoration
   const brand =
     !themeColors && content?.settings.primaryColor && content.settings.primaryColor !== 'navy'
       ? `brand-${content.settings.primaryColor}`
@@ -121,7 +123,13 @@ export default async function LocaleLayout({
             </div>
           )}
           <AnnouncementBar data={content?.announcement} />
-          <Header locale={locale} t={t} siteName={siteName} logo={logo} />
+          <Header
+            locale={locale}
+            t={t}
+            siteName={siteName}
+            logo={logo}
+            decoration={decoration === 'christmas' ? <ChristmasLights /> : null}
+          />
           <main>{children}</main>
           <Footer locale={locale} t={t} settings={content?.settings} siteName={siteName} />
           {popupSlides.length > 0 && (
@@ -136,6 +144,7 @@ export default async function LocaleLayout({
               labels={t.popup}
             />
           )}
+          {decoration === 'christmas' && <ChristmasDecor />}
           <CookieConsent
             t={t.cookie}
             message={content?.cookie.message}

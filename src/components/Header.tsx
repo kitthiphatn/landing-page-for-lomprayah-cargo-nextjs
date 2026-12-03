@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
@@ -12,11 +13,14 @@ export function Header({
   t,
   siteName,
   logo,
+  decoration,
 }: {
   locale: Locale
   t: Dictionary
   siteName: string
   logo?: { light: string; dark?: string | null } | null
+  // Festival extra hung on the header, e.g. string lights
+  decoration?: ReactNode
 }) {
   const links = [
     { href: `/${locale}#track`, label: t.nav.track },
@@ -81,6 +85,7 @@ export function Header({
           <MobileMenu links={links} labels={{ open: t.nav.menu, close: t.nav.close }} />
         </div>
       </div>
+      {decoration}
     </header>
   )
 }

@@ -9,6 +9,7 @@ import * as migration_20261016_025802_custom_theme from './20261016_025802_custo
 import * as migration_20261026_155246_analytics_id from './20261026_155246_analytics_id';
 import * as migration_20261116_020250_search_console_verification from './20261116_020250_search_console_verification';
 import * as migration_20261116_024004_shipping_terms from './20261116_024004_shipping_terms';
+import * as migration_20261203_061551_festival_decoration from './20261203_061551_festival_decoration';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261116_024004_shipping_terms.up,
     down: migration_20261116_024004_shipping_terms.down,
-    name: '20261116_024004_shipping_terms'
+    name: '20261116_024004_shipping_terms',
+  },
+  {
+    up: migration_20261203_061551_festival_decoration.up,
+    down: migration_20261203_061551_festival_decoration.down,
+    name: '20261203_061551_festival_decoration'
   },
 ];

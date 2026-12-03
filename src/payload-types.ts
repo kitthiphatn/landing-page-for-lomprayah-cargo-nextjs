@@ -639,6 +639,10 @@ export interface SiteSetting {
          * The Track button and other key buttons. Button text turns white or black to stay readable.
          */
         accent: string;
+        /**
+         * Shows only during this theme, and not on devices set to reduce motion.
+         */
+        decoration?: ('none' | 'christmas') | null;
         id?: string | null;
       }[]
     | null;
@@ -846,6 +850,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         primary?: T;
         secondary?: T;
         accent?: T;
+        decoration?: T;
         id?: T;
       };
   contact?:

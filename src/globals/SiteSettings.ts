@@ -125,6 +125,28 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         ...themeColorFields,
+        {
+          name: 'decoration',
+          label: { th: 'ของตกแต่งหน้าเว็บ', en: 'Page decoration' },
+          type: 'select',
+          defaultValue: 'none',
+          options: [
+            { value: 'none', label: { th: 'ไม่มี (เปลี่ยนแค่สี)', en: 'None (colors only)' } },
+            {
+              value: 'christmas',
+              label: {
+                th: 'คริสต์มาส: ซานต้ากับกวางเรนเดียร์บินผ่าน และหิมะตก',
+                en: 'Christmas: Santa and reindeer fly by, with falling snow',
+              },
+            },
+          ],
+          admin: {
+            description: {
+              th: 'ภาพเคลื่อนไหวจะแสดงเฉพาะช่วงเวลาของธีมนี้ และไม่แสดงในเครื่องที่ตั้งให้ลดการเคลื่อนไหว',
+              en: 'Shows only during this theme, and not on devices set to reduce motion.',
+            },
+          },
+        },
       ],
     },
     {
