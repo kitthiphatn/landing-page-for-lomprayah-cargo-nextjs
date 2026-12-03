@@ -8,11 +8,14 @@ const HEX = /^#[0-9a-f]{6}$/i
 const valid = (c?: Partial<Colors> | null): c is Colors =>
   !!c && [c.primary, c.secondary, c.accent].every((v) => typeof v === 'string' && HEX.test(v))
 
+// The festival theme running now, if any
+export function activeFestival(settings?: SiteSetting | null) {
+  return settings?.seasonalThemes?.find((t) => isWithinWindow(t.startsAt, t.endsAt) && valid(t))
+}
+
 // The festival theme running now, else the custom colors; null keeps the built-in palette
 export function activeThemeColors(settings?: SiteSetting | null): Colors | null {
-  const festival = settings?.seasonalThemes?.find(
-    (t) => isWithinWindow(t.startsAt, t.endsAt) && valid(t),
-  )
+  const festival = activeFestival(settings)
   if (festival) return festival as Colors
   if (settings?.primaryColor === 'custom' && valid(settings.customColors))
     return settings.customColors
