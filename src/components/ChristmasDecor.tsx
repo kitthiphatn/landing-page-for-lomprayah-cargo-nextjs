@@ -206,15 +206,16 @@ function Catamaran() {
           strokeWidth="1"
         />
         <path d="M8 63 L198 63 L208 58" stroke="#1e4fa3" strokeWidth="3.2" fill="none" />
-        <path d="M30 71 Q110 62 188 68" stroke="#f2c230" strokeWidth="2.4" fill="none" />
+        <path d="M24 75 Q110 70 184 73" stroke="#f2c230" strokeWidth="2" fill="none" />
         <text
-          x="44"
-          y="61"
-          fontSize="5.5"
-          fontWeight="700"
+          x="40"
+          y="71.5"
+          fontSize="8.5"
+          fontWeight="800"
           fontStyle="italic"
-          fill="#1e4fa3"
-          letterSpacing=".6"
+          fill="#e0001b"
+          letterSpacing="1"
+          fontFamily="Arial, Helvetica, sans-serif"
         >
           LOMPRAYAH
         </text>
