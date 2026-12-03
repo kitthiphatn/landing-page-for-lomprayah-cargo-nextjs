@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-// Festival decoration: Santa's sleigh and reindeer fly across dropping gifts, snow falls,
+// Festival decoration: Santa's catamaran, pulled by reindeer, flies across dropping gifts, snow falls,
 // lights twinkle under the header and a tree glows in the corner.
 // Pure CSS animation, no JavaScript. Hidden for people who ask their device to reduce motion.
 
@@ -87,7 +87,15 @@ function Reindeer({ x, delay, nose }: { x: number; delay: string; nose?: boolean
   )
 }
 
-const DEER = [168, 228, 288, 348, 408]
+const DEER = [228, 288, 348, 408, 468]
+// Spray droplets behind the stern
+const SPRAY = [
+  [-2, 70, 3],
+  [-10, 62, 2.2],
+  [-6, 78, 2],
+  [-16, 72, 1.6],
+  [2, 60, 1.6],
+]
 const SPARKS = [
   [10, 48, 6],
   [26, 30, 4],
@@ -102,51 +110,121 @@ function star(x: number, y: number, s: number) {
   return `M${x} ${y - s} L${x + k} ${y - k} L${x + s} ${y} L${x + k} ${y + k} L${x} ${y + s} L${x - k} ${y + k} L${x - s} ${y} L${x - k} ${y - k} Z`
 }
 
-function Sleigh() {
+function Catamaran() {
   return (
-    <svg viewBox="0 0 485 92" className="xmas-svg" aria-hidden="true" focusable="false">
-      {/* sparkle trail */}
+    <svg viewBox="-20 0 565 92" className="xmas-svg" aria-hidden="true" focusable="false">
+      {/* sea spray and sparkles trailing behind */}
+      <g fill="#cfe8ff">
+        {SPRAY.map(([x, y, r], i) => (
+          <circle
+            key={i}
+            className="xmas-spark"
+            style={{ animationDelay: `${i * 0.15}s` }}
+            cx={x}
+            cy={y}
+            r={r}
+          />
+        ))}
+      </g>
       <g fill="#ffd54a">
         {SPARKS.map(([x, y, s], i) => (
           <path
             key={i}
             className="xmas-spark"
-            style={{ animationDelay: `${i * 0.2}s` }}
-            d={star(x, y, s)}
+            style={{ animationDelay: `${i * 0.2 + 0.1}s` }}
+            d={star(x - 14, y, s)}
           />
         ))}
       </g>
 
-      {/* reins */}
+      {/* reins from the bow to the reindeer */}
       <path
-        d="M134 52 Q160 42 188 46 Q218 50 248 46 Q278 42 308 46 Q338 50 368 46 Q398 42 428 46"
+        d="M206 52 Q218 44 248 46 Q278 50 308 46 Q338 42 368 46 Q398 50 428 46 Q458 42 488 46"
         stroke="#7a1a1a"
         strokeWidth="1.6"
         fill="none"
       />
 
       <g className="xmas-sleigh">
-        {/* gift sack, overflowing */}
-        <path d="M44 46 Q38 18 58 14 Q78 16 72 46 Z" fill="#7b5230" />
-        <path d="M54 15 q4 -6 8 0" stroke="#5a3a1e" strokeWidth="2" fill="none" />
-        <rect x="46" y="28" width="10" height="10" rx="1" fill="#2e8b57" />
-        <rect x="50" y="28" width="2" height="10" fill="#f2c230" />
-        <g transform="rotate(12 62 26)">
-          <rect x="58" y="22" width="9" height="9" rx="1" fill="#3fa9ff" />
-          <rect x="61.6" y="22" width="1.8" height="9" fill="#fff" />
+        {/* gift sack on the cabin roof */}
+        <path d="M48 40 Q44 14 62 10 Q80 12 76 40 Z" fill="#7b5230" />
+        <path d="M58 11 q4 -6 8 0" stroke="#5a3a1e" strokeWidth="2" fill="none" />
+        <rect x="51" y="22" width="9" height="9" rx="1" fill="#2e8b57" />
+        <rect x="54.6" y="22" width="1.8" height="9" fill="#f2c230" />
+        <g transform="rotate(12 68 22)">
+          <rect x="63" y="17" width="9" height="9" rx="1" fill="#3fa9ff" />
+          <rect x="66.6" y="17" width="1.8" height="9" fill="#fff" />
         </g>
-        <rect
-          x="48"
-          y="8"
-          width="8"
-          height="8"
-          rx="1"
-          fill="#ff6bd6"
-          transform="rotate(-14 52 12)"
-        />
 
-        {/* Santa */}
-        <g>
+        {/* upper deck and bridge */}
+        <path
+          d="M82 40 L88 27 L138 27 Q149 28 156 40 Z"
+          fill="#ffffff"
+          stroke="#c9d6e6"
+          strokeWidth="1"
+        />
+        <path d="M93 30 L136 30 Q143 31 148 37 L91 37 Z" fill="#1d2b45" />
+        <path
+          d="M112 27 L112 14 M105 16 L119 16"
+          stroke="#8a97ab"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path d="M112 14 L124 10 L112 8 Z" fill="#d62828" />
+
+        {/* main cabin */}
+        <path
+          d="M36 56 L42 40 L160 40 Q177 41 188 56 Z"
+          fill="#ffffff"
+          stroke="#c9d6e6"
+          strokeWidth="1"
+        />
+        <path d="M48 44 L159 44 Q170 45 177 52 L46 52 Z" fill="#1d2b45" />
+        {[56, 72, 88, 104, 120, 136, 152].map((x) => (
+          <path key={x} d={`M${x} 44 L${x - 1} 52`} stroke="#ffffff" strokeWidth="1" opacity=".5" />
+        ))}
+        {/* lights along the cabin roof */}
+        {[48, 64, 80, 96, 112, 128, 144, 158].map((x, i) => (
+          <circle
+            key={x}
+            className="xmas-blink"
+            style={{ animationDelay: `${(i % 5) * 0.25}s` }}
+            cx={x}
+            cy="40"
+            r="1.8"
+            fill={BULB_COLORS[i % BULB_COLORS.length]}
+          />
+        ))}
+
+        {/* far hull of the catamaran, peeking out behind */}
+        <path d="M16 60 L196 60 L216 56 Q208 77 188 82 L26 82 Q16 80 14 71 Z" fill="#dfe7f1" />
+        {/* hull */}
+        <path
+          d="M6 56 L192 56 L212 51 Q204 72 184 77 L18 77 Q8 75 6 66 Z"
+          fill="#ffffff"
+          stroke="#c9d6e6"
+          strokeWidth="1"
+        />
+        <path d="M8 63 L198 63 L208 58" stroke="#1e4fa3" strokeWidth="3.2" fill="none" />
+        <path d="M24 75 Q110 70 184 73" stroke="#f2c230" strokeWidth="2" fill="none" />
+        <text
+          x="40"
+          y="71.5"
+          fontSize="8.5"
+          fontWeight="800"
+          fontStyle="italic"
+          fill="#e0001b"
+          letterSpacing="1"
+          fontFamily="Arial, Helvetica, sans-serif"
+        >
+          LOMPRAYAH
+        </text>
+        {/* wreath on the bow */}
+        <circle cx="194" cy="66" r="4.2" fill="none" stroke="#1f7a3f" strokeWidth="2.4" />
+        <circle cx="194" cy="70" r="1.3" fill="#d62828" />
+
+        {/* Santa on the rear deck */}
+        <g transform="translate(-62 4)">
           <path d="M78 52 Q76 30 92 28 Q106 30 104 52 Z" fill="#d62828" />
           <rect x="78" y="44" width="26" height="4" fill="#2b2b2b" />
           <rect x="88" y="43.5" width="6" height="5" fill="#f2c230" />
@@ -169,38 +247,12 @@ function Sleigh() {
           <rect x="82" y="14.5" width="20" height="4.5" rx="2.2" fill="#ffffff" />
           <circle cx="105" cy="8.5" r="3.4" fill="#ffffff" />
         </g>
-
-        {/* sleigh body with little lanterns */}
+        {/* rail around the rear deck */}
         <path
-          d="M38 46 L128 46 Q136 46 134 56 Q130 70 110 70 L52 70 Q40 70 38 58 Z"
-          fill="#b5121b"
+          d="M6 50 L36 50 M10 50 L10 56 M18 50 L18 56 M26 50 L26 56 M34 50 L34 56"
+          stroke="#8a97ab"
+          strokeWidth="1.2"
         />
-        <path d="M40 50 L130 50" stroke="#f2c230" strokeWidth="2" />
-        <path
-          d="M60 58 q6 -6 12 0 q6 6 12 0 q6 -6 12 0"
-          stroke="#f2c230"
-          strokeWidth="1.6"
-          fill="none"
-        />
-        {[50, 70, 90, 110, 126].map((x, i) => (
-          <circle
-            key={x}
-            className="xmas-blink"
-            style={{ animationDelay: `${i * 0.25}s` }}
-            cx={x}
-            cy="65"
-            r="1.8"
-            fill={BULB_COLORS[i]}
-          />
-        ))}
-        <path
-          d="M44 78 L126 78 Q140 78 142 66"
-          stroke="#d4a017"
-          strokeWidth="3.4"
-          fill="none"
-          strokeLinecap="round"
-        />
-        <path d="M60 70 L58 78 M110 70 L112 78" stroke="#d4a017" strokeWidth="2.6" />
       </g>
 
       {DEER.map((x, i) => (
@@ -334,7 +386,7 @@ export function ChristmasDecor() {
       </div>
       <div className="xmas-flight">
         <div className="xmas-arc">
-          <Sleigh />
+          <Catamaran />
           <Gift color="#d62828" ribbon="#f2c230" delay="0s" left="12%" />
           <Gift color="#2e8b57" ribbon="#ffffff" delay="1.1s" left="16%" />
           <Gift color="#3fa9ff" ribbon="#ffd23f" delay="2.2s" left="10%" />
@@ -367,8 +419,8 @@ const CSS = `
 .xmas-flight{position:absolute;top:84px;left:0;width:100%;
   animation:xmas-fly 20s linear 1s infinite;transform:translateX(-540px)}
 .xmas-arc{position:relative;width:max-content;animation:xmas-arc 20s ease-in-out 1s infinite}
-.xmas-svg{display:block;width:320px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
-@media (min-width:768px){.xmas-flight{top:90px}.xmas-svg{width:520px}}
+.xmas-svg{display:block;width:340px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+@media (min-width:768px){.xmas-flight{top:90px}.xmas-svg{width:580px}}
 @keyframes xmas-fly{0%{transform:translateX(-540px)}60%,100%{transform:translateX(calc(100vw + 40px))}}
 @keyframes xmas-arc{0%{transform:translateY(24px) rotate(-3deg)}30%{transform:translateY(0) rotate(0)}
   60%,100%{transform:translateY(-10px) rotate(-3deg)}}
