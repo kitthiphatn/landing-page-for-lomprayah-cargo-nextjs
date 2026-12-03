@@ -109,7 +109,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`min-h-dvh bg-bg text-fg antialiased ${brand}`}>
+      <body className={`min-h-dvh overflow-x-clip bg-bg text-fg antialiased ${brand}`}>
         {themeColors && <style>{themeCss(themeColors)}</style>}
         <ThemeProvider>
           {preview && (
