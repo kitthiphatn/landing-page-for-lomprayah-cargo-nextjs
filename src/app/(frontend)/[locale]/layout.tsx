@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import '../globals.css'
 
 import { AnnouncementBar } from '@/components/AnnouncementBar'
-import { ChristmasDecor } from '@/components/ChristmasDecor'
+import { ChristmasDecor, ChristmasLights } from '@/components/ChristmasDecor'
 import { Analytics } from '@/components/Analytics'
 import { CookieConsent } from '@/components/CookieConsent'
 import { Footer } from '@/components/Footer'
@@ -118,7 +118,13 @@ export default async function LocaleLayout({
             </div>
           )}
           <AnnouncementBar data={content?.announcement} />
-          <Header locale={locale} t={t} siteName={siteName} logo={logo} />
+          <Header
+            locale={locale}
+            t={t}
+            siteName={siteName}
+            logo={logo}
+            decoration={decoration === 'christmas' ? <ChristmasLights /> : null}
+          />
           <main>{children}</main>
           <Footer locale={locale} t={t} settings={content?.settings} siteName={siteName} />
           {popupSlides.length > 0 && (
