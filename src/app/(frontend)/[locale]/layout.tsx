@@ -150,7 +150,6 @@ export default async function LocaleLayout({
             locale={locale}
             labels={t.mascot}
             contact={content?.settings.contact}
-            hat={decoration === 'christmas'}
           />
           <CookieConsent
             t={t.cookie}
