@@ -1,6 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+
+import { BRAND_ICONS, type BrandIcon } from './brandIcons'
 
 import cheer from '@/assets/mascot/cheer.webp'
 import heart from '@/assets/mascot/heart.webp'
@@ -16,13 +18,69 @@ export type MascotLabels = {
   line: string
   phone: string
   facebook: string
+  instagram: string
+  tiktok: string
+  youtube: string
+  whatsapp: string
+  email: string
+  all: string
   track: string
 }
 
 export type MascotContact = {
   phone?: string | null
+  lineId?: string | null
   lineUrl?: string | null
+  email?: string | null
+  whatsappUrl?: string | null
   facebookUrl?: string | null
+  instagramUrl?: string | null
+  tiktokUrl?: string | null
+  youtubeUrl?: string | null
+}
+
+type Item = { href: string; label: string; icon: ReactNode; bg: string; external?: boolean }
+
+// Small line glyphs for the non-brand rows, drawn white on a colored circle
+function Glyph({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  )
+}
+const GLYPHS = {
+  box: 'M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8',
+  phone:
+    'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z',
+  mail: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm17 1-9 7-9-7',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+}
+
+function Brand({ name }: { name: BrandIcon }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#fff" aria-hidden="true">
+      <path d={BRAND_ICONS[name].path} />
+    </svg>
+  )
+}
+
+function lineHref(c: MascotContact): string | null {
+  if (c.lineUrl) return c.lineUrl
+  const id = c.lineId?.trim()
+  if (!id) return null
+  return id.startsWith('@')
+    ? `https://line.me/R/ti/p/${encodeURIComponent(id)}`
+    : `https://line.me/R/ti/p/~${encodeURIComponent(id)}`
 }
 
 const KEY = 'lp-mascot-hidden'
@@ -80,18 +138,43 @@ export function Mascot({
   if (hidden === null) return null
 
   const pose: Pose = menu ? 'point' : IDLE[idle]
-  const tel = contact?.phone ? `tel:${contact.phone.replace(/[^\d+]/g, '')}` : null
+  const c = contact ?? {}
+  const brand = (name: BrandIcon, href: string | null | undefined, label: string): Item | null =>
+    href
+      ? { href, label, icon: <Brand name={name} />, bg: BRAND_ICONS[name].color, external: true }
+      : null
   const items = [
-    { href: `/${locale}/track`, label: labels.track, icon: '📦', external: false },
-    contact?.lineUrl && { href: contact.lineUrl, label: labels.line, icon: '💬', external: true },
-    tel && { href: tel, label: labels.phone, icon: '📞', external: false },
-    contact?.facebookUrl && {
-      href: contact.facebookUrl,
-      label: labels.facebook,
-      icon: '👍',
-      external: true,
+    {
+      href: `/${locale}#track`,
+      label: labels.track,
+      icon: <Glyph d={GLYPHS.box} />,
+      bg: '#f2a516',
     },
-  ].filter(Boolean) as { href: string; label: string; icon: string; external: boolean }[]
+    brand('line', lineHref(c), labels.line),
+    c.phone && {
+      href: `tel:${c.phone.replace(/[^\d+]/g, '')}`,
+      label: `${labels.phone} ${c.phone}`,
+      icon: <Glyph d={GLYPHS.phone} />,
+      bg: '#14284b',
+    },
+    brand('whatsapp', c.whatsappUrl, labels.whatsapp),
+    brand('facebook', c.facebookUrl, labels.facebook),
+    brand('instagram', c.instagramUrl, labels.instagram),
+    brand('tiktok', c.tiktokUrl, labels.tiktok),
+    brand('youtube', c.youtubeUrl, labels.youtube),
+    c.email && {
+      href: `mailto:${c.email}`,
+      label: labels.email,
+      icon: <Glyph d={GLYPHS.mail} />,
+      bg: '#0e7c86',
+    },
+    {
+      href: `/${locale}/contact`,
+      label: labels.all,
+      icon: <Glyph d={GLYPHS.more} />,
+      bg: '#64748b',
+    },
+  ].filter(Boolean) as Item[]
 
   return (
     <div className="lpm fixed right-2 bottom-2 z-40 flex items-end gap-1 sm:right-4 sm:bottom-4">
@@ -114,7 +197,7 @@ export function Mascot({
       ) : (
         <>
           {(bubble || menu) && (
-            <div className="lpm-bubble relative mb-28 max-w-[200px] rounded-2xl rounded-br-sm border border-line bg-surface px-4 py-3 text-sm text-fg shadow-[0_10px_30px_rgba(8,20,60,.2)] sm:mb-36 sm:max-w-[230px]">
+            <div className="lpm-bubble relative mb-28 max-w-[240px] rounded-2xl rounded-br-sm border border-line bg-surface px-4 py-3 text-sm text-fg shadow-[0_10px_30px_rgba(8,20,60,.2)] sm:mb-36 sm:max-w-[250px]">
               <button
                 type="button"
                 onClick={hide}
@@ -124,15 +207,20 @@ export function Mascot({
                 ✕
               </button>
               {menu ? (
-                <ul className="grid gap-1">
+                <ul className="grid gap-0.5">
                   {items.map((it) => (
                     <li key={it.href}>
                       <a
                         href={it.href}
                         {...(it.external && { target: '_blank', rel: 'noopener noreferrer' })}
-                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 font-medium hover:bg-chip"
+                        className="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 font-medium hover:bg-chip"
                       >
-                        <span aria-hidden="true">{it.icon}</span>
+                        <span
+                          className="grid h-7 w-7 shrink-0 place-items-center rounded-full"
+                          style={{ background: it.bg }}
+                        >
+                          {it.icon}
+                        </span>
                         {it.label}
                       </a>
                     </li>
