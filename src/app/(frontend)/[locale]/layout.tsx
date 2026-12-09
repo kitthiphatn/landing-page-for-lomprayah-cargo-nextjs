@@ -10,6 +10,7 @@ import { Analytics } from '@/components/Analytics'
 import { CookieConsent } from '@/components/CookieConsent'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { Mascot } from '@/components/Mascot'
 import { PopupSlides, type PopupSlide } from '@/components/PopupSlides'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { isLocale, locales } from '@/i18n/config'
@@ -145,6 +146,12 @@ export default async function LocaleLayout({
             />
           )}
           {decoration === 'christmas' && <ChristmasDecor />}
+          <Mascot
+            locale={locale}
+            labels={t.mascot}
+            contact={content?.settings.contact}
+            hat={decoration === 'christmas'}
+          />
           <CookieConsent
             t={t.cookie}
             message={content?.cookie.message}
